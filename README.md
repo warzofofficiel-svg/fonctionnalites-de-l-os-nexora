@@ -16,7 +16,7 @@ C'est une première version, pas encore essayée sur un vrai téléphone. Google
 
 ### Version web
 
-1. Ouvre https://warzofofficiel-svg.github.io/OS-Nexora/ dans Chrome, sur ton téléphone. Aucun compte n'est demandé.
+1. Ouvre https://warzofofficiel-svg.github.io/fonctionnalites-de-l-os-nexora/ dans Chrome, sur ton téléphone. Aucun compte n'est demandé.
 2. Touche le menu ⋮, puis « Ajouter à l'écran d'accueil ».
 3. Ouvre Nexora depuis son icône et suis la configuration.
 
