@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Nexora OS</title>
+<meta name="claude:search" content="Nexora OS, un système d'exploitation de démonstration dans le navigateur, bleu et noir. Une intro en motion design présente l'interface, puis on ouvre des apps dans des fenêtres, on joue à quatre mini-jeux, on cherche, on verrouille, on éteint et on change de thème. Web desktop, faux OS, web OS, simulateur de bureau.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800;900&display=swap">
+<link rel="stylesheet" href="style.css"></head><body>
+<div id="stage">
+  <div id="sky"></div>
+  <main id="device">
+    <div id="wall"></div>
+    <section id="home">
+      <header id="top">
+        <div id="find"><label class="sr" for="q">Rechercher</label><span data-i="search"></span><input id="q" autocomplete="off" placeholder="Tape pour chercher"><div id="res" hidden></div></div>
+        <nav id="pills">
+          <button class="pill" data-app="settings"><span data-i="sliders"></span>Réglages</button>
+          <button class="pill" data-app="files"><span data-i="folder"></span>Fichiers</button>
+          <button class="pill" data-app="tasks"><span data-i="bars"></span>Tâches</button>
+          <button class="pill" data-app="engine"><span data-i="gauge"></span>Moteur</button>
+          <button class="pill round" data-app="themes" aria-label="Thèmes"><span data-i="palette"></span></button>
+          <button class="pill round" id="bLock" aria-label="Verrouiller"><span data-i="lock"></span></button>
+          <button class="pill round" id="bPower" aria-label="Alimentation"><span data-i="power"></span></button>
+        </nav>
+      </header>
+      <div id="hero"><h1 id="gName"></h1><p id="gInfo"></p><button class="cta" id="bPlay">Jouer</button></div>
+      <div id="games"></div>
+      <div id="cats"></div>
+    </section>
+    <section id="page" hidden></section>
+    <div id="wins"></div>
+    <footer id="dock"></footer>
+    <div id="pop" hidden></div>
+    <div id="toast" role="status" hidden></div>
+    <section id="lock" hidden><div><p id="lDate"></p><b id="lTime"></b><button class="cta" id="bUnlock"><span data-i="lock"></span>Déverrouiller</button></div></section>
+  </main>
+  <div id="fx"></div>
+  <div id="cap" aria-hidden="true"></div>
+  <section id="outro" hidden></section>
+  <button id="skip" hidden>Passer l’intro</button>
+  <section id="off" hidden></section>
+</div>
+<script src="core.js"></script><script src="apps.js"></script><script src="intro.js"></script>
+</body></html>

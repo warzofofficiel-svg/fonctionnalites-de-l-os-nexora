@@ -1,0 +1,10 @@
+// L'APK vient de `android/` (gradlew assembleRelease), copié ici par aosp/import-apps.sh.
+// Remplace Launcher3 ; signé avec la clé de la ROM.
+android_app_import {
+    name: "NexoraLauncher",
+    apk: "NexoraLauncher.apk",
+    certificate: "platform",
+    product_specific: true,
+    dex_preopt: { enabled: true },
+    overrides: ["Home", "Launcher2", "Launcher3", "Launcher3QuickStep"],
+}

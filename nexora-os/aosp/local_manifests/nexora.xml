@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- À copier dans .repo/local_manifests/. Remplace l'adresse par celle de ton dépôt. -->
+<manifest>
+    <remote name="nexora" fetch="https://github.com/TON-COMPTE/"/>
+    <project path="vendor/nexora" name="vendor_nexora" remote="nexora" revision="main"/>
+</manifest>

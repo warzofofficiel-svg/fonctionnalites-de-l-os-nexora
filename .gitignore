@@ -1,0 +1,20 @@
+# Secrets
+.env*
+*.keystore
+*.jks
+*.p12
+*.pem
+*.key
+local.properties
+# Fichiers produits par la compilation
+build/
+.gradle/
+.kotlin/
+node_modules/
+*.apk
+nexora-android/out/
+nexora-android/assets/
+nexora-os/cloud/data/
+tests-web/fa/
+tests-web/*.png
+tests-web/*.vcf

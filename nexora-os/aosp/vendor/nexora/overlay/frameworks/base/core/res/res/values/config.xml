@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Navigation par gestes dès le premier démarrage -->
+    <integer name="config_navBarInteractionMode">2</integer>
+    <!-- Mode sombre par défaut (2 = nuit) -->
+    <integer name="config_defaultNightMode">2</integer>
+</resources>
