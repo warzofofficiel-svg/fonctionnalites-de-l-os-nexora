@@ -1,10 +1,34 @@
-# Fonctionnalités de l'OS Nexora
+# Nexora OS
 
-Nexora OS est un téléphone qui s'utilise dans le navigateur, avec un projet d'écran d'accueil Android natif. **Ce n'est pas un système d'exploitation complet.**
+Un téléphone bleu et noir, avec son interface Nexo UI et l'assistant vocal Nexora AI. Il existe en deux versions : une version web, et un launcher Android.
+
+**Ce n'est pas un système d'exploitation complet** : Nexora s'utilise par-dessus Android et n'efface rien sur ton téléphone.
+
+## Installer
+
+### Launcher Android (Android 10 ou plus)
+
+1. Télécharge **NEXORA-OS-0.1.apk** dans la [dernière version](https://github.com/warzofofficiel-svg/fonctionnalites-de-l-os-nexora/releases/latest).
+2. Ouvre le fichier depuis tes téléchargements. Autorise la source si Android le demande, puis touche Installer.
+3. Ouvre NEXORA Settings et touche « Utiliser NEXORA comme accueil ». Tu peux revenir en arrière au même endroit.
+
+C'est une première version, pas encore essayée sur un vrai téléphone. Google Play Protect peut la bloquer : dans ce cas, utilise la version web.
+
+### Version web
+
+1. Ouvre https://claude.ai/artifact/Rr2rHiz1w3Kg9xE2BTHeQQ dans Chrome, sur ton téléphone. Il faut un compte Claude pour l'IA et le compte Nexora.
+2. Touche le menu ⋮, puis « Ajouter à l'écran d'accueil ».
+3. Ouvre Nexora depuis son icône et suis la configuration.
+
+### Le zip
+
+`Nexora-OS-installation.zip` contient l'APK, le guide et tous les fichiers de l'OS. La clé de signature n'y est pas.
+
+## Contenu du dépôt
 
 | Dossier | Contenu | État |
 |---|---|---|
-| `nexora-web` | Version web pour téléphone : Nexora AI vocale, Play Store, Nexora Net, réveils, contacts, compte, paramètres, configuration, code et visage | En cours, pas encore en ligne |
+| `nexora-web` | Version web pour téléphone : Nexora AI vocale, Play Store, Nexora Net, réveils, contacts, compte, paramètres, configuration, code et visage | En ligne |
 | `nexora-one` | Même version web avec un nouveau design en verre | Terminé, pas mis en ligne |
 | `nexora` | Première version, pour ordinateur | Terminé |
 | `nexora-os` | Launcher Android en Kotlin, serveur Nexora Cloud, fichiers AOSP | Voir `nexora-os/README.md` |
@@ -19,10 +43,12 @@ cd nexora-web && python3 -m http.server 8124
 
 Puis ouvre http://localhost:8124. L'IA, la voix et le compte ont besoin de claude.ai ; le reste marche en local.
 
-## Reste à faire sur `nexora-web`
+## Limites
 
-- Tester l'enregistrement et le déverrouillage par le visage de bout en bout. Le modèle se charge et distingue les visages sur des photos de test.
-- Vérifier le reste des écrans, puis mettre en ligne.
+- Le réveil sonne seulement si Nexora est ouvert à l'écran.
+- Un site ne peut pas lire la carte SIM : les contacts s'importent avec un fichier `.vcf`.
+- Le Play Store et les sites web s'ouvrent en dehors de Nexora.
+- Le visage peut être trompé par une photo. Le code est plus sûr.
 
 ## Tests web
 
