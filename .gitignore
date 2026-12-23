@@ -18,3 +18,4 @@ nexora-os/cloud/data/
 tests-web/fa/
 tests-web/*.png
 tests-web/*.vcf
+!installation/*.apk

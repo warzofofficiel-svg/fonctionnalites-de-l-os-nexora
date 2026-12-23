@@ -8,7 +8,7 @@ Un téléphone bleu et noir, avec son interface Nexo UI et l'assistant vocal Nex
 
 ### Launcher Android (Android 10 ou plus)
 
-1. Télécharge **NEXORA-OS-0.1.apk** dans la [dernière version](https://github.com/warzofofficiel-svg/fonctionnalites-de-l-os-nexora/releases/latest).
+1. Télécharge [**NEXORA-OS-0.1.apk**](https://github.com/warzofofficiel-svg/fonctionnalites-de-l-os-nexora/raw/main/installation/NEXORA-OS-0.1.apk).
 2. Ouvre le fichier depuis tes téléchargements. Autorise la source si Android le demande, puis touche Installer.
 3. Ouvre NEXORA Settings et touche « Utiliser NEXORA comme accueil ». Tu peux revenir en arrière au même endroit.
 
@@ -22,7 +22,7 @@ C'est une première version, pas encore essayée sur un vrai téléphone. Google
 
 ### Le zip
 
-`Nexora-OS-installation.zip` contient l'APK, le guide et tous les fichiers de l'OS. La clé de signature n'y est pas.
+[`Nexora-OS-installation.zip`](https://github.com/warzofofficiel-svg/fonctionnalites-de-l-os-nexora/raw/main/installation/Nexora-OS-installation.zip) contient l'APK, le guide et tous les fichiers de l'OS. La clé de signature n'y est pas.
 
 ## Contenu du dépôt
 
