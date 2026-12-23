@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Nexora OS</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-192.png"><meta name="theme-color" content="#03081f">
+<meta name="description" content="Nexora OS : ouvre la page dans Chrome sur Android, touche le menu, puis Ajouter à l’écran d’accueil. Guide et launcher Android dans Paramètres, Installer Nexora.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;800;900&display=swap">
+<link rel="stylesheet" href="apps.css"><link rel="stylesheet" href="one.css"><link rel="stylesheet" href="sys.css"></head><body>
+<div id="stage"><div id="sky"></div>
+ <aside id="side"><h1>Nexora OS</h1><p>Un téléphone complet, à utiliser à la souris ou au doigt.</p>
+  <button data-do="ai">Parler à Nexora AI</button><button data-do="drawer">Toutes les apps</button><button data-do="panel">Volet rapide</button><button data-do="recents">Apps récentes</button><button data-do="lock">Verrouiller</button><button data-do="intro">Revoir l’intro</button><button data-share>Partager</button></aside>
+ <main id="phone"><button class="hw" id="hUp" aria-label="Augmenter le volume"></button><button class="hw" id="hDn" aria-label="Baisser le volume"></button><button class="hw" id="hPw" aria-label="Bouton marche"></button>
+  <div id="screen"><div id="wall"></div>
+   <section id="home"><div id="pages"></div><div id="dots"></div><div id="dock"></div></section>
+   <section id="drawer" hidden><div class="grid"></div><p class="mut" hidden>Aucune app</p><label class="sr" for="dq">Rechercher une app</label><input id="dq" class="f" placeholder="Rechercher" autocomplete="off"></section>
+   <div id="wins"></div>
+   <section id="recents" hidden></section>
+   <button id="edgeH" aria-label="Volet latéral"></button><div id="edge" hidden></div>
+   <section id="sheet" hidden></section>
+   <section id="panel" hidden></section>
+   <nav id="nav"><button id="nR" aria-label="Apps récentes"><svg class="g" viewBox="0 0 24 24"><path d="M6 5v14M12 5v14M18 5v14"/></svg></button><button id="nH" aria-label="Accueil"><svg class="g" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="5"/></svg></button><button id="nB" aria-label="Retour"><svg class="g" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button></nav>
+   <section id="lock"><p id="lD"></p><b id="lT"></b><button id="now"></button><div class="lb"><button id="lPh" aria-label="Téléphone"></button><button id="fp" aria-label="Déverrouiller"></button><button id="lTo" aria-label="Lampe"></button></div><small>Balaye vers le haut pour déverrouiller</small></section>
+   <header id="status"><span id="sT"></span><span id="sI"></span></header>
+   <div id="vol" hidden><i></i></div><div id="toast" role="status" hidden></div>
+   <section id="ai" aria-label="Nexora AI" hidden></section><div id="warm"></div><div id="dim"></div><section id="pad" hidden></section><section id="setup" hidden></section><section id="ring" hidden></section><section id="off" hidden></section><i id="cam"></i>
+  </div></main>
+ <div id="fx"></div><div id="cap" aria-hidden="true"></div><button id="skip" hidden>Passer l’intro</button>
+</div><script src="shared.js"></script><script src="logos.js"></script><script src="one.js"></script><script src="apps.js"></script><script src="real.js"></script><script src="reponses.js"></script><script src="ai.js"></script><script src="sys.js"></script><script src="settings.js"></script><script src="setup.js"></script><script src="start.js"></script></body></html>
