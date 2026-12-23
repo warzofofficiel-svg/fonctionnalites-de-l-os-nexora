@@ -1,7 +1,6 @@
-// Faux services Claude, voix et micro pour les tests
-module.exports=()=>{window.__db=JSON.parse(localStorage.getItem('T.db')||'{}');window.__said=[];const col=p=>({get:async()=>({docs:Object.entries(__db).filter(([k])=>k.startsWith(p+'/')).map(([k,v])=>({id:k,exists:true,data:()=>v}))})});
-const ai=async(m,o={})=>{window.__ask=m;if(typeof m=='string')return {text:'Il fait 12 degrés.',sources:[{url:'https://exemple.fr/a',title:'Exemple'}]};const parts=['Bonjour toi. ','Je vais très bien, merci. ','Et toi ?'];let t='';for(const p of parts){t+=p;o.onText?.({text:t,delta:p});await new Promise(r=>setTimeout(r,250));if(o.signal?.aborted)throw Object.assign(new Error('x'),{code:'aborted'})}return {text:t.trim()}};ai.limits=async()=>({webSearch:true});
-const NS={sample:ai,db:{doc:p=>({set:async v=>{__db[p]=v;localStorage.setItem('T.db',JSON.stringify(__db))},delete:async()=>{delete __db[p];localStorage.setItem('T.db',JSON.stringify(__db))}}),collection:col},user:{id:async()=>'u1'},tts:{add:async l=>{__said.push(l[0].text.trim());await new Promise(r=>setTimeout(r,300))},stop:async()=>{},speak:async()=>{}},downloads:{save:async f=>{window.__file=f}}};
-window.claude={use:async n=>NS[n]||null};
+// Fausse voix et faux micro pour les tests
+module.exports=()=>{window.__said=[];
+const synth={getVoices:()=>[],cancel(){this.k=(this.k||0)+1},speak(u){__said.push(u.text.trim());setTimeout(()=>u.onend?.(),300)}};
+Object.defineProperty(window,'speechSynthesis',{value:synth,configurable:true});window.SpeechSynthesisUtterance=class{constructor(t){this.text=t}};
 window.__recs=0;window.SpeechRecognition=class{start(){window.__rec=this;window.__recs++;setTimeout(()=>this.onstart?.(),10)}abort(){setTimeout(()=>this.onend?.(),5)}stop(){this.abort()}};
 window.say=(t,f=true)=>{const r=[{transcript:t}];r.isFinal=f;__rec.onresult({results:[r],resultIndex:0})}};

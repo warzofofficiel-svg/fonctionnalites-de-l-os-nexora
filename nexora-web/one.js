@@ -82,4 +82,4 @@ const edge=()=>{const e=$('#edge');if(!e.hidden){e.hidden=true;return}e.innerHTM
 scr.addEventListener('pointerdown',e=>{if(!e.target.closest('#edge,#edgeH'))$('#edge').hidden=true});
 addEventListener('pointerdown',e=>{if(e.button)return;const b=e.target.closest('button');if(b&&clicks&&!b.closest('.piano,.dial'))tone(720,.06,'sine',.08,1100)},true);
 addEventListener('keydown',e=>{if(!$('#skip').hidden)return;if(!lock.hidden&&!AIU.on&&/^(Enter| |ArrowUp)$/.test(e.key)&&!e.target.closest('button')){e.preventDefault();unlock()}else if(e.key=='Escape'){e.preventDefault();back()}});
-$$('#side button').forEach(b=>b.onclick=async()=>{const k=b.dataset.do;if(k=='intro')return intro();if(k=='lock')return lockUp();if(!$('#off').hidden)return;if(k=='ai')return aiOpen();if(!lock.hidden){lock.classList.remove('aod');unlock();await wait(420)}({drawer,panel,recents})[k]()});
+$$('#side [data-do]').forEach(b=>b.onclick=async()=>{const k=b.dataset.do;if(k=='intro')return intro();if(k=='lock')return lockUp();if(!$('#off').hidden)return;if(k=='ai')return aiOpen();if(!lock.hidden){lock.classList.remove('aod');unlock();await wait(420)}({drawer,panel,recents})[k]()});

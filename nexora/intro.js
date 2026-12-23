@@ -66,5 +66,5 @@ window.intro=async()=>{const id=++run;$('#pop').hidden=true;[...wins.keys()].for
 skip.onclick=()=>{run++;clean();outro.hidden=true;enter()};
 // démarrage : l'intro à la première visite, sinon l'accueil ; les fenêtres survivent à une mise à jour
 const start=d=>{if(d?.open){d.open.forEach(i=>openApp(i));return}if(RM||store.get('seen')){enter();return}store.set('seen',1);(document.fonts?.ready||Promise.resolve()).then(()=>intro())};
-const hot=window.claude?.hot;hot?.snapshot?.(()=>({open:[...wins.keys()]}));hot?.ready?hot.ready(start):start(hot?.data);
+start();
 }

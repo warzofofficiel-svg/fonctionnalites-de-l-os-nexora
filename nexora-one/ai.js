@@ -1,10 +1,10 @@
 // Nexora AI : s'ouvre quand on dit « Nexora », commande le téléphone, répond à voix haute.
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let TTS=null;window.claude?.use?.('tts').then(t=>TTS=t).catch(()=>{});
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let TTS=null;
 const AIU={hist:[],on:false,ab:null,mode:'idle'},box=$('#ai');
 app('ai','Nexora AI','star',0,'Dis « Nexora », elle t’écoute',0,0,()=>{});
 const findApp=k=>{k=norm(k).replace(/^(l'application|l’application|l'app|l’app|les|le|la|l'|l’|mes|mon|ma)\s*/,'').replace(/[.!?]+$/,'').trim();const al={serpent:'snake',snake:'snake','casse-briques':'brick','casse briques':'brick',2048:'fusion',memory:'pairs',camera:'camera',photos:'viewer',galerie:'viewer',reglages:'settings',musique:'player',minuteur:'clock',chronometre:'clock','liste':'todo',courses:'todo'};return al[k]||Object.keys(APPS).find(i=>norm(APPS[i].n)==k)||(k.length>2&&Object.keys(APPS).find(i=>norm(APPS[i].n).includes(k)))};
 const free=f=>{setTimeout(()=>{if(!lock.hidden)unlock();f()},500)};
-// actions réelles, utilisées par la voix et par Claude
+// actions réelles, utilisées par la voix
 const ACT={
  ouvrir(a){const i=findApp(a);if(!i||i=='ai')return null;free(()=>{aiClose();run(i)});return `J’ouvre ${APPS[i].n}.`},
  fermer(a){const i=findApp(a);if(!i||!wins.has(i))return 'Cette app n’est pas ouverte.';closeApp(i);return `${APPS[i].n} est fermée.`},
@@ -59,9 +59,7 @@ function aiOpen(demo){if(AIU.on)return;AIU.on=true;WALL.te=1;WALL.off=false;WALL
  an(box,[{opacity:0},{opacity:1}],250);an($('#orb'),[{transform:'translateY(200px) scale(.2)'},{transform:'none'}],900,{easing:SPR});if(going&&!demo){clearTimeout(idleT);idleT=setTimeout(()=>!AIU.typed&&AIU.mode=='idle'&&!speaking&&aiClose(),12000)}}
 function aiClose(){if(!AIU.on)return;AIU.on=false;WALL.te=0;chrome();clearTimeout(idleT);AIU.ab?.abort();box.classList.remove('think');an(box,[{opacity:1},{opacity:0}],220).done.then(()=>{if(!AIU.on)box.hidden=true})}
 async function aiAsk(t){shh();clearTimeout(idleT);AIU.ab?.abort();$('.chips',box).hidden=true;bubble(t,1);const r=local(t);if(r){bubble(r);speak(r);hint(going?'Je t’écoute':'');return}
- if(!AI&&window.NX){const s='Je cherche ça sur le web.';bubble(s);speak(s);setTimeout(()=>window.NX.web(t),900);return}
- if(!AI){const s='L’IA n’est pas disponible dans cette vue, mais je peux commander tout le téléphone. Dis « aide » pour voir.';bubble(s);speak(s);return}
- const ab=AIU.ab=new AbortController();AIU.mode='think';box.classList.add('think');hint('Je réfléchis');const m=bubble('…');AIU.hist.push({role:'user',content:t});
- try{const a=await AI([{role:'user',content:`Tu es Nexora AI, l’assistante vocale du téléphone Nexora OS, propulsée par Claude. Tu réponds en français, en une à trois phrases parlées, sans Markdown. Utilise les outils pour agir sur le téléphone. Apps : ${Object.values(APPS).map(a=>a.n).join(', ')}. Date : ${new Date().toLocaleString('fr-FR')}.`},{role:'assistant',content:'D’accord.'},...AIU.hist.slice(-12)],{cache:false,signal:ab.signal,tools:TOOLS,onText:x=>{m.textContent=x.text;$('#aiL').scrollTop=1e6}});m.textContent=a.text;AIU.hist.push({role:'assistant',content:a.text});speak(a.text)}catch(x){AIU.hist.pop();if(ab.signal.aborted){m.remove();return}m.textContent=x?.code=='rate_limited'?'Trop de demandes, réessaie dans un moment.':x?.code=='not_granted'?'Tu n’as pas autorisé l’IA. Mes commandes marchent toujours.':'Je n’ai pas pu répondre. Réessaie.'}finally{if(AIU.ab==ab){AIU.mode='idle';box.classList.remove('think');hint(going?'Je t’écoute':'')}}}
+ if(window.NX){const s='Je cherche ça sur le web.';bubble(s);speak(s);setTimeout(()=>window.NX.web(t),900);return}
+ const s='Je ne sais pas encore répondre à ça, mais je peux commander tout le téléphone. Dis « aide » pour voir.';bubble(s);speak(s)}
 // appui long sur Accueil, comme sur un vrai téléphone
 {let h,did;const b=$('#nH');b.addEventListener('pointerdown',()=>{did=0;h=setTimeout(()=>{did=1;aiOpen()},500)});['pointerup','pointerleave','pointercancel'].forEach(e=>b.addEventListener(e,()=>clearTimeout(h)));b.addEventListener('click',e=>{if(did){e.stopImmediatePropagation();did=0}},true);b.oncontextmenu=e=>e.preventDefault()}

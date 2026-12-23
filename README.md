@@ -1,4 +1,4 @@
-# Nexora OS
+# OS Nexora
 
 Un téléphone bleu et noir, avec son interface Nexo UI et l'assistant vocal Nexora AI. Il existe en deux versions : une version web, et un launcher Android.
 
@@ -16,7 +16,7 @@ C'est une première version, pas encore essayée sur un vrai téléphone. Google
 
 ### Version web
 
-1. Ouvre https://claude.ai/artifact/Rr2rHiz1w3Kg9xE2BTHeQQ dans Chrome, sur ton téléphone. Il faut un compte Claude pour l'IA et le compte Nexora.
+1. Ouvre https://warzofofficiel-svg.github.io/OS-Nexora/ dans Chrome, sur ton téléphone. Aucun compte n'est demandé.
 2. Touche le menu ⋮, puis « Ajouter à l'écran d'accueil ».
 3. Ouvre Nexora depuis son icône et suis la configuration.
 
@@ -28,7 +28,7 @@ C'est une première version, pas encore essayée sur un vrai téléphone. Google
 
 | Dossier | Contenu | État |
 |---|---|---|
-| `nexora-web` | Version web pour téléphone : Nexora AI vocale, Play Store, Nexora Net, réveils, contacts, compte, paramètres, configuration, code et visage | En ligne |
+| `nexora-web` | Version web pour téléphone : Nexora AI vocale, météo, Play Store, Nexora Net, réveils, contacts, compte, paramètres, configuration, code et visage | En ligne |
 | `nexora-one` | Même version web avec un nouveau design en verre | Terminé, pas mis en ligne |
 | `nexora` | Première version, pour ordinateur | Terminé |
 | `nexora-os` | Launcher Android en Kotlin, serveur Nexora Cloud, fichiers AOSP | Voir `nexora-os/README.md` |
@@ -41,10 +41,12 @@ C'est une première version, pas encore essayée sur un vrai téléphone. Google
 cd nexora-web && python3 -m http.server 8124
 ```
 
-Puis ouvre http://localhost:8124. L'IA, la voix et le compte ont besoin de claude.ai ; le reste marche en local.
+Puis ouvre http://localhost:8124. La branche `gh-pages` contient une copie de `nexora-web` pour GitHub Pages.
 
 ## Limites
 
+- Nexora AI commande le téléphone, donne la météo (Open-Meteo) et répond avec Wikipédia. Ce n'est pas une IA de conversation libre.
+- Le compte et les données restent sur le téléphone. Un fichier de sauvegarde permet de les emmener ailleurs.
 - Le réveil sonne seulement si Nexora est ouvert à l'écran.
 - Un site ne peut pas lire la carte SIM : les contacts s'importent avec un fichier `.vcf`.
 - Le Play Store et les sites web s'ouvrent en dehors de Nexora.
